@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!--
+ClassroomTrack - index.html
+
+This file is only the structure of the page: what is on it.
+style.css controls how it looks and script.js controls what it does.
+
+The page has a header, four tabs (Class, History, Setup and Help) and a
+hidden pop-up for choosing a sign out reason.
+
+Important: script.js finds elements by their id, for example id="grid".
+Do not rename an id here without changing it in script.js too.
+Elements with the hidden attribute are shown by script.js when needed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Makes the page fit phone and iPad screens. viewport-fit=cover lets it use the full screen. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClassroomTrack</title>
+<!-- Loads the styles from style.css. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Top bar with the app name and the class menu. script.js fills the menu with your classes. -->
+<header>
+  <div><h1>ClassroomTrack</h1><div class="sub">Student sign out and return sheet</div></div>
+  <select id="classSel" aria-label="Class"></select>
+</header>
+<!-- The tab buttons. Each data-tab name matches a section id below, such as tab-class or tab-history. -->
+<nav role="tablist">
+  <button role="tab" data-tab="class" aria-selected="true">Class</button>
+  <button role="tab" data-tab="history" aria-selected="false">History</button>
+  <button role="tab" data-tab="setup" aria-selected="false">Setup</button>
+  <button role="tab" data-tab="help" aria-selected="false">Help</button>
+</nav>
+<!-- The main content. Only one of the sections below is visible at a time. -->
+<main>
+    <!-- CLASS TAB: the dashboard, the search box and the student cards. -->
+  <section id="tab-class">
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>Students</span></div>
+      <div class="stat"><b id="sIn">0</b><span>In class</span></div>
+      <div class="stat out"><b id="sOut">0</b><span>Signed out</span></div>
+    </div>
+    <div class="bar"><input type="search" id="search" placeholder="Search students" aria-label="Search students"></div>
+    <!-- script.js puts one card for each student into the grid below. -->
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- HISTORY TAB: past sign outs. The menu chooses the time range and script.js fills in the table rows. -->
+  <section id="tab-history" hidden>
+    <div class="panel">
+      <h2>Sign out history</h2>
+      <div class="row">
+        <label>Show records from
+          <select id="range">
+            <option value="class">This class session (today)</option>
+            <option value="week">Past week</option>
+            <option value="month">Past month</option>
+            <option value="semester">Past semester</option>
+          </select>
+        </label>
+        <button id="copyCsv">Copy as CSV</button>
+        <button id="clearLog" class="danger">Clear history</button>
+      </div>
+      <p class="meta" id="histSummary"></p>
+      <div class="scroll"><table><thead><tr><th>Student</th><th>Reason</th><th>Left</th><th>Returned</th><th>Time out</th></tr></thead><tbody id="histBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- SETUP TAB: manage the class, the student list and the rules. -->
+  <section id="tab-setup" hidden>
+    <div class="panel">
+      <h2>Class</h2>
+      <div class="row">
+        <input id="className" aria-label="Class name">
+        <button id="renameClass">Rename</button>
+        <button id="newClass">Add class</button>
+        <button id="delClass" class="danger">Delete class</button>
+      </div>
+    </div>
+    <div class="panel">
+      <!-- Student list. Type names one per line or separated by commas. -->
+      <h2>Student list</h2>
+      <p class="meta">Type or paste names, one per line or separated by commas. Names are the only student information stored, and they stay in this browser.</p>
+      <textarea id="names" placeholder="Alex Rivera&#10;Sam Chen"></textarea>
+      <div class="row" style="margin-top:10px"><button id="addNames" class="primary">Add students</button><button id="sample">Add sample names for testing</button></div>
+      <div class="chips" id="roster"></div>
+    </div>
+    <div class="panel">
+      <!-- Rules: time limit, class start and end times (used for the 15 minute warning) and the alert sound. -->
+      <h2>Rules and alerts</h2>
+      <div class="row">
+        <label>Time limit (minutes)<input type="number" id="limit" min="1" max="120"></label>
+        <label>Class starts<input type="time" id="start"></label>
+        <label>Class ends<input type="time" id="end"></label>
+        <label>Alert sound<select id="sound"><option value="1">On</option><option value="0">Off</option></select></label>
+      </div>
+      <p class="meta">Students out longer than the limit turn red and trigger an alert. Sign outs in the first or last 15 minutes of class show a warning when both class times are set. Students out longer than the class average show an amber note.</p>
+      <button id="reset" class="danger">Erase all data</button>
+    </div>
+  </section>
+
+  <!-- HELP TAB: the teacher guide, built into the page. -->
+  <section id="tab-help" class="help" hidden>
+    <div class="panel">
+      <h2>Teacher guide</h2>
+      <h3>First-time setup</h3>
+      <ol>
+        <li>Open <b>Setup</b> and add your students (or use the sample names to practice).</li>
+        <li>Set the time limit and, if you want the first and last 15 minute warning, the class start and end times.</li>
+        <li>Add more classes with <b>Add class</b>. Switch classes from the menu at the top.</li>
+      </ol>
+      <h3>Signing a student out</h3>
+      <ol>
+        <li>On the <b>Class</b> tab, tap the student’s card. The teacher or the student can do this.</li>
+        <li>Choose Main office, Guidance, Bathroom or Other.</li>
+        <li>The card turns slate, records the exact departure time and starts a live timer.</li>
+      </ol>
+      <h3>Returning a student</h3>
+      <ul>
+        <li>Tap <b>Return</b> on their card. The timer stops, the student goes back to in class, and the trip is saved to History.</li>
+        <li>A student who is already out cannot be signed out again.</li>
+      </ul>
+      <h3>Reading the colors</h3>
+      <ul>
+        <li>Green tag: in class. Slate card: signed out.</li>
+        <li>Amber note: longer than the class average. Red card: over your time limit.</li>
+      </ul>
+      <h3>History</h3>
+      <ul>
+        <li>Filter by this session, week, month or semester. Use <b>Copy as CSV</b> to paste records into a spreadsheet.</li>
+        <li>Timers keep counting if you refresh or close the page, because the departure time is saved.</li>
+      </ul>
+      <h3>Privacy</h3>
+      <ul>
+        <li>Data is saved only in this browser on this device. Nothing is sent anywhere. Use sample names until you have agreed with your teacher how to handle real names.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<!-- SIGN OUT POP-UP. Hidden until a student card is tapped. script.js fills in the reason buttons. -->
+<div class="overlay" id="overlay" hidden><div class="sheet" id="sheet"></div></div>
+
+<!-- Loads the program. It comes last so the page above exists before the script runs. -->
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/*
+ClassroomTrack - style.css
+
+This file controls how the page looks. The colors are stored as variables
+at the very top, so you can change the whole theme by editing them in one place.
+
+Color palette:
+#201E50 deep indigo: header, text and buttons
+#C4F1BE mint: the "In class" tags and the header text
+#525B76 slate: signed out cards
+#A2C3A4 sage and #869D96 gray green: accents in dark mode
+Amber and red are only used for warnings so they stand out.
+
+What the variable names mean:
+--bg      page background
+--card    background of cards and boxes
+--tx      main text color
+--mu      softer text color for small details
+--bd      border color
+--pr      main color (header and primary buttons)
+--prt     text color that sits on top of --pr
+--tagbg and --tagtx   the "In class" tag
+--outb and --outbd    signed out card background and border
+--wn and --wnb        amber warning text and background
+--er and --erb        red over-limit text and background
+--ov      dark layer behind the sign out pop-up
+
+Light mode is the default. The dark mode colors appear twice below: once for
+devices set to dark mode, and once for a page that sets data-theme="dark".
+*/
+:root{--bg:#f0f6ef;--card:#fff;--tx:#201E50;--mu:#525B76;--bd:#cddccd;--pr:#201E50;--prt:#C4F1BE;--tagbg:#C4F1BE;--tagtx:#201E50;--outb:#e6ece9;--outbd:#525B76;--sl:#525B76;--wn:#8a5300;--wnb:#fff0d1;--er:#b3262f;--erb:#fde4e5;--ov:rgba(32,30,80,.55);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Dark mode colors. Used automatically when the device is set to dark mode. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15133a;--card:#201E50;--tx:#e9f8e6;--mu:#A2C3A4;--bd:#525B76;--pr:#C4F1BE;--prt:#201E50;--tagbg:#C4F1BE;--tagtx:#201E50;--outb:#2a2d5c;--outbd:#869D96;--sl:#A2C3A4;--wn:#f0b45a;--wnb:#3a2c10;--er:#ff8d95;--erb:#3d1a1d;--ov:rgba(0,0,0,.65)}}
+/* The same dark colors, used if the page sets data-theme="dark". */
+:root[data-theme="dark"]{--bg:#15133a;--card:#201E50;--tx:#e9f8e6;--mu:#A2C3A4;--bd:#525B76;--pr:#C4F1BE;--prt:#201E50;--tagbg:#C4F1BE;--tagtx:#201E50;--outb:#2a2d5c;--outbd:#869D96;--sl:#A2C3A4;--wn:#f0b45a;--wnb:#3a2c10;--er:#ff8d95;--erb:#3d1a1d;--ov:rgba(0,0,0,.65)}
+/* Basic rules. Padding counts inside an element's width. The safe-area padding set at the top keeps content away from the rounded corners and edges of an iPad or phone. */
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+/* Page font. Uses Inter if the device has it, otherwise the device's own clean sans-serif font. */
+body{margin:0;background:var(--bg);color:var(--tx);font:500 16px/1.45 Inter,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+/* Headings use the same font in bold. */
+h1,h2,h3{font-family:inherit;font-weight:700;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+/* Buttons, form fields and the focus outline. The outline shows keyboard users which item is selected. */
+button{font-weight:600;cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:10px 14px;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+/* Button styles. primary is the main action. danger is for deleting or erasing. */
+.primary{background:var(--pr);color:var(--prt);border-color:var(--pr);font-weight:700}
+.danger{color:var(--er);border-color:var(--er)}
+/* Form fields are at least 44px tall so they are easy to tap on an iPad. */
+input,select,textarea{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-height:44px;max-width:100%}
+textarea{width:100%;min-height:90px}
+/* The top bar with the app name and the class menu. */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 18px;background:var(--pr);color:var(--prt)}
+header h1{font-size:1.5rem;letter-spacing:.2px}
+header .sub{opacity:.9;font-size:.9rem}
+header select{margin-left:auto}
+/* The four tabs: Class, History, Setup and Help. The selected tab is marked with aria-selected. */
+nav{display:flex;gap:6px;padding:10px 18px 0;border-bottom:1px solid var(--bd);overflow-x:auto}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:none;font-weight:600;color:var(--mu)}
+nav button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--pr)}
+/* The page content. Centered and no wider than 1100px so it does not stretch on big screens. */
+main{max-width:1100px;margin:0 auto;padding:18px}
+/* The dashboard: three boxes showing students, in class and signed out. */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font-weight:700;font-size:2rem;line-height:1.1}
+.stat span{color:var(--mu);font-size:.9rem}
+.stat.out b{color:var(--sl)}
+/* The row that holds the search box. */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar input[type=search]{flex:1;min-width:180px}
+/* The student cards. It fits as many columns as it can, each at least 230px wide, so it adapts from a phone to an iPad to a computer. */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* A student card. The .in version is a student in class (tappable). .out is signed out. .over is past the time limit. */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.card.in{cursor:pointer}
+.card.in:hover{border-color:var(--pr)}
+/* Signed out cards use slate. The red .over style comes after, so it wins when both apply. */
+.card.out{background:var(--outb);border-color:var(--outbd)}
+.card.over{background:var(--erb);border-color:var(--er)}
+/* The parts inside a card: the name, the status tag, the large timer and the small details. */
+.name{font-weight:700;font-size:1.05rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--tagbg);color:var(--tagtx);align-self:flex-start}
+.out .tag{background:transparent;color:inherit;border:1px solid currentColor}
+.timer{font-weight:700;font-size:1.8rem;line-height:1;font-variant-numeric:tabular-nums}
+.meta{color:var(--mu);font-size:.85rem}
+.flag{font-weight:700;font-size:.85rem}
+/* The message shown when there are no students yet or no student matches the search. */
+.empty{background:var(--card);border:1px dashed var(--bd);border-radius:14px;padding:28px;text-align:center}
+/* The white boxes used on the History, Setup and Help tabs. */
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:1.2rem;margin-bottom:10px}
+/* A row of controls. It wraps onto a new line on narrow screens. */
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.row label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--mu)}
+/* Lets the history table scroll sideways on small screens instead of getting squished. */
+.scroll{overflow-x:auto}
+/* The History table. A cell with the class long is a trip over the time limit and is shown in red. */
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd)}
+th{color:var(--mu);font-size:.85rem}
+td.long{color:var(--er);font-weight:700}
+/* The student name chips, each with a Remove button, on the Setup tab. */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:99px;padding:2px 4px 2px 12px}
+.chip button{min-height:32px;padding:0 10px;border-radius:99px}
+/* The sign out pop-up. The .overlay is the dark layer over the page and the .sheet is the white box on top of it. */
+.overlay{position:fixed;inset:0;background:var(--ov);display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:20}
+.sheet{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px}
+.sheet .reasons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .reasons button{min-height:64px;font-weight:700;font-size:1.05rem}
+/* The amber warning inside the pop-up for the first and last 15 minutes of class. */
+.warnbox{background:var(--wnb);color:var(--wn);padding:10px 12px;border-radius:10px;font-weight:600}
+/* Spacing for the text on the Help tab. */
+.help h3{margin:16px 0 4px}
+.help ol,.help ul{padding-left:20px;margin:4px 0}
+/* Makes the hidden attribute always win, so script.js can hide and show tabs and the pop-up. */
+[hidden]{display:none!important}
+/* Small screens such as phones: the dashboard boxes get tighter. */
+@media (max-width:560px){.stats{gap:8px}.stat b{font-size:1.5rem}}
